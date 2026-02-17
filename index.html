@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scheduler Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="card hero">
+        <p class="eyebrow">OPERATING SYSTEMS VISUALIZER</p>
+        <h1>Scheduler Studio</h1>
+        <p>
+          Compare CPU scheduling strategies in real time. Edit process arrivals/bursts, switch algorithms, and inspect
+          throughput, waiting, turnaround, and response behavior.
+        </p>
+      </header>
+
+      <section class="layout">
+        <aside class="card controls">
+          <h2>Input</h2>
+          <p class="hint">Rows: <code>id,arrival,burst,priority</code></p>
+          <textarea id="process-input" rows="11" spellcheck="false"></textarea>
+
+          <label>
+            Algorithm
+            <select id="algo-select">
+              <option value="fcfs">FCFS</option>
+              <option value="sjf">SJF (Non-preemptive)</option>
+              <option value="priority">Priority (Non-preemptive)</option>
+              <option value="rr">Round Robin</option>
+            </select>
+          </label>
+
+          <label>
+            Quantum (Round Robin)
+            <input id="quantum-input" type="number" min="1" value="2" />
+          </label>
+
+          <div class="actions">
+            <button id="run-btn" class="primary">Run Simulation</button>
+            <button id="sample-btn">Load Sample</button>
+          </div>
+
+          <div id="status" class="status"></div>
+        </aside>
+
+        <main class="stack">
+          <section class="card">
+            <h2>Gantt Timeline</h2>
+            <div id="gantt" class="gantt"></div>
+          </section>
+
+          <section class="card">
+            <h2>Summary</h2>
+            <div id="summary" class="summary"></div>
+          </section>
+
+          <section class="card">
+            <h2>Per-process Metrics</h2>
+            <div class="table-wrap">
+              <table id="metrics-table">
+                <thead>
+                  <tr>
+                    <th>PID</th>
+                    <th>Arrival</th>
+                    <th>Burst</th>
+                    <th>Priority</th>
+                    <th>Completion</th>
+                    <th>Turnaround</th>
+                    <th>Waiting</th>
+                    <th>Response</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </section>
+    </div>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
